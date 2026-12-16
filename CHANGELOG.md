@@ -4,6 +4,20 @@ All notable updates to this project are documented in this file on every Git pus
 
 ---
 
+## [0.3.2] - 2026-12-16 — Google AdSense Script, Meta Tag & ads.txt Integration
+
+### Added
+- **`public/ads.txt`:** Added authorized seller entry for Google AdSense (`pub-7781952746043189`).
+- **Root Layout (`src/app/layout.tsx`):** Added `google-adsense-account` meta tag and official async `adsbygoogle.js` verification/Auto Ads script directly inside `<head>` for reliable AdSense crawler detection.
+
+### Why
+- Enable Google AdSense site ownership verification and readiness on live production domain `https://relotally.com` (hosted on Netlify with Cloudflare DNS + Email Routing).
+
+### Verification
+- `npm test`, `npm run lint`, and `npm run build` verified cleanly before push (triggers automatic Netlify deploy).
+
+---
+
 ## [0.3.1] - 2026-12-16 — Netlify Deployment Config
 
 ### Added

@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   description:
     "Compare what you actually keep after relocating between U.S. states. Factors in 2026 IRS brackets, state & local payroll taxes (CA SDI, NYC, WA Cares), property tax, homeowners insurance, and RSU 22% withholding gaps.",
   metadataBase: new URL(SITE_URL),
+  other: {
+    "google-adsense-account": "ca-pub-7781952746043189",
+  },
   openGraph: {
     type: "website",
     siteName: "ReloTally",
@@ -36,6 +39,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.className}>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7781952746043189"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen bg-slate-50/40 text-slate-900 antialiased">
         <SiteHeader />
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>

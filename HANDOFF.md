@@ -11,7 +11,7 @@
 - **Project Name:** ReloTally (`relotally`)
 - **GitHub Remote:** `https://github.com/kang2yo/relotally-.git`
 - **Primary Goal:** US State & City Relocation "True Monthly Net Savings" calculator & reference site targeting high-RPM US search traffic, designed to pass **Google AdSense approval cleanly** with **zero legal/lawsuit risk** (100% English, 100% fact-verified U.S. public-domain data).
-- **Current Phase:** **Phase 1 Build Complete (54 indexable URLs / 59 static routes compiled) → Ready for Vercel Deployment, Domain Connection, Search Console Indexation & AdSense Application**
+- **Current Phase:** **Live in Production (`https://relotally.com`) — Netlify + Cloudflare DNS/HTTPS + Email Routing + Google AdSense Tag & `ads.txt` Deployed**
 - **Tech Stack:** Next.js 16 (App Router, SSG, TypeScript, Tailwind CSS) + Vitest + Static Public Domain datasets + 100% Client-Side calculation engine
 
 ---
@@ -24,22 +24,24 @@
 - [x] Verified 2026 IRS/SSA federal dataset (`src/data/federal2026.ts`) & 20-state public-domain dataset (`src/data/states.ts`)
 - [x] Built deterministic client-side tax & relocation engine (`src/lib/taxEngine.ts`) with **11/11 passing Vitest unit tests**
 - [x] Built visual-first English UI with stacked paycheck allocation charts, 2x2 metric comparison bars, mobile responsive header & KPI cards, and custom SVG icon (`src/app/icon.svg`)
-- [x] Completed full Phase 1 content footprint (54 indexable URLs): Home (`/`), `/rsu-tax-gap-calculator`, `/no-income-tax-states-reality`, `/states` + 20 state pages, `/compare` + 12 matchup pages, `/guides` + 6 factual guides, and all 7 Trust/Legal pages + dynamic `sitemap.xml` & `robots.txt`
+- [x] Completed full Phase 1 content footprint (54 indexable URLs) & passed live desktop + mobile browser verification
+- [x] Purchased `relotally.com` via Cloudflare Registrar (WHOIS redacted), deployed to Netlify (`Public`, Let's Encrypt HTTPS + Force HTTPS/HSTS), enabled Cloudflare Email Routing (`contact@relotally.com`)
+- [x] Added Google AdSense verification script, `google-adsense-account` meta tag, and `public/ads.txt` (`ca-pub-7781952746043189`)
 
 ---
 
 ## 3. Exact Next Steps (Pick Up Here Next Session)
 
-1. **Deploy to Existing Netlify Account & Connect `relotally.com`:**
-   - Domain purchased: `relotally.com`
-   - `netlify.toml` already configures `npm run build`, `.next`, `NODE_VERSION=22`, and `NEXT_PUBLIC_SITE_URL=https://relotally.com`
-   - Import `kang2yo/relotally-` in Netlify, attach `relotally.com`, and configure free email routing for `contact@relotally.com`
-2. **Google Search Console Indexation:**
-   - Verify domain in Google Search Console, submit `https://relotally.com/sitemap.xml`
-   - Confirm ~40–54 pages show as Indexed with zero crawl/mobile usability errors
-3. **Google AdSense Application & Post-Approval Phase 2:**
-   - Add AdSense verification script / `ads.txt` + Google CMP consent message and apply for review
-   - **ONLY after AdSense approval:** expand to remaining 30 U.S. states + DC and controlled batches of city-to-city pSEO pages (`50–100/week`)
+1. **Google Search Console & AdSense Review:**
+   - Verify `https://relotally.com/ads.txt` returns live text after Netlify auto-deploy
+   - Submit `https://relotally.com/sitemap.xml` in Google Search Console and monitor indexation of all 54 URLs
+   - Enable Google CMP consent message in AdSense (EEA/UK/US states) and request AdSense site review
+2. **Initial Seed Traffic & Backlinks (Organic):**
+   - Share authentic, non-spammy value posts in `r/SameGrassButGreener`, `r/personalfinance`, `r/HENRYfinance`, or `r/SideProject` after verifying live pages
+3. **Phase 2 Expansion (ONLY After AdSense Approval):**
+   - Expand `/states/[slug]` to all 50 US states + DC
+   - Roll out city-to-city pSEO comparisons in controlled batches (50–100 pages/week) while tracking GSC indexation rate
+   - Add Year-2 Property Tax Reassessment ("Escrow Shock") & FIRE Retirement State Tax modules
 
 ---
 
@@ -58,6 +60,6 @@ npm run build    # Production build check (59/59 static routes)
 
 - **Date:** 2026-12-16
 - **Updated By:** Antigravity (Office PC)
-- **What Changed:** Completed v0.3.0 — fixed all 7 live-audited mobile/UI/SEO bugs (responsive mobile header menu, stacked mobile KPIs, Rent-mode 4th comparison card & contextual watchout, deficit badge, custom SVG icon, canonical tags) and shipped all Phase 1 hubs & dynamic routes (`/states` + 20 states, `/compare` + 12 comparisons, `/guides` + 6 factual guides) with full sitemap and JSON-LD.
+- **What Changed:** Deployed `https://relotally.com` live on Netlify with Cloudflare DNS/HTTPS + Email Routing (`contact@relotally.com`), and integrated Google AdSense (`ca-pub-7781952746043189`) via `<head>` script, `google-adsense-account` meta tag, and `public/ads.txt` (v0.3.2).
 - **Verification:** `npm test` (11/11 passed), `npm run lint` (0 errors), `npm run build` (59/59 static routes compiled cleanly).
-- **Next Recommended Action:** Purchase domain, deploy to Vercel, submit sitemap to Google Search Console, and prepare for Google AdSense submission.
+- **Next Recommended Action:** Confirm `https://relotally.com/ads.txt` after Netlify auto-deploy, submit `sitemap.xml` in Google Search Console, wait for initial indexation, and submit AdSense review.
