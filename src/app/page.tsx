@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,16 +10,21 @@ import {
 import { RelocationCalculator } from "@/components/RelocationCalculator";
 import { compareRelocation } from "@/lib/taxEngine";
 import { formatSignedCurrency } from "@/lib/format";
+import { canonicalUrl } from "@/lib/siteUrl";
+
+export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/") },
+};
 
 const BENCHMARK_MOVES = [
-  { origin: "CA", dest: "TX", label: "California → Texas", originNyc: false },
-  { origin: "NY", dest: "FL", label: "NYC → Florida", originNyc: true },
-  { origin: "CA", dest: "WA", label: "California → Washington", originNyc: false },
-  { origin: "CA", dest: "NV", label: "California → Nevada", originNyc: false },
-  { origin: "IL", dest: "TX", label: "Illinois → Texas", originNyc: false },
-  { origin: "NY", dest: "NJ", label: "NYC → New Jersey", originNyc: true },
-  { origin: "CA", dest: "TN", label: "California → Tennessee", originNyc: false },
-  { origin: "CA", dest: "AZ", label: "California → Arizona", originNyc: false },
+  { origin: "CA", dest: "TX", label: "California → Texas", slug: "california-vs-texas", originNyc: false },
+  { origin: "NY", dest: "FL", label: "NYC → Florida", slug: "new-york-vs-florida", originNyc: true },
+  { origin: "CA", dest: "WA", label: "California → Washington", slug: "california-vs-washington", originNyc: false },
+  { origin: "CA", dest: "NV", label: "California → Nevada", slug: "california-vs-nevada", originNyc: false },
+  { origin: "IL", dest: "TX", label: "Illinois → Texas", slug: "illinois-vs-texas", originNyc: false },
+  { origin: "NY", dest: "NJ", label: "NYC → New Jersey", slug: "new-york-vs-new-jersey", originNyc: true },
+  { origin: "CA", dest: "TN", label: "California → Tennessee", slug: "california-vs-tennessee", originNyc: false },
+  { origin: "CA", dest: "AZ", label: "California → Arizona", slug: "california-vs-arizona", originNyc: false },
 ];
 
 const MYTH_VS_REALITY = [
@@ -223,7 +229,12 @@ export default function HomePage() {
               {benchmarkRows.map((row) => (
                 <tr key={row.label} className="hover:bg-slate-50/70">
                   <td className="px-4 py-3 font-semibold text-slate-900">
-                    {row.label}
+                    <Link
+                      href={`/compare/${row.slug}`}
+                      className="hover:text-emerald-700 hover:underline"
+                    >
+                      {row.label}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-right font-semibold text-emerald-700">
                     {formatSignedCurrency(row.annualTaxSavings)}/yr

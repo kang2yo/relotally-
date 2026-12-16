@@ -4,6 +4,31 @@ All notable updates to this project are documented in this file on every Git pus
 
 ---
 
+## [0.3.0] - 2026-12-16 — Phase 1 Complete (54 Indexable Pages) + All 7 Mobile/UI/SEO Bugs Fixed
+
+### Fixed (Live Browser & Code Audit Issues)
+- **Mobile 390px KPI Overflow (`src/components/RelocationCalculator.tsx`):** Changed the 3-KPI strip to `grid-cols-1 sm:grid-cols-3` so dollar figures never clip past narrow card borders.
+- **Mobile Header Clipping (`src/components/SiteHeader.tsx`):** Replaced narrow horizontal-scroll nav with a clean responsive mobile hamburger dropdown menu (2-column grid, zero scrollbar/clipping).
+- **`Rent` Mode Grid Balance & Contextual Watchout:** Added 4th comparison card (`Non-Housing Living (BEA RPP)`) in `Rent` mode so the 2x2 grid is always balanced, and branched Watchout copy so renters see rent/RPP/mandatory-payroll warnings instead of homeowner escrow/insurance warnings.
+- **Deficit Visibility & Polish:** Highlighted negative `monthlyCashSurplus` with an explicit red `Monthly Deficit` badge on stacked bars, added `whitespace-nowrap` on delta pills, and unified `h-10 truncate` on `From`/`To` state selects.
+- **Branding & Canonical SEO:** Replaced default Next.js triangle `favicon.ico` with custom emerald ReloTally `src/app/icon.svg`, centralized `SITE_URL` (`NEXT_PUBLIC_SITE_URL`) in `src/lib/siteUrl.ts`, and added explicit `alternates.canonical` across core and dynamic routes.
+
+### Added (Full Phase 1 AdSense-Ready Content Architecture — 54 Indexable URLs)
+- **States Directory & 20 State Pages (`/states`, `/states/[slug]`):** Pre-loaded live calculator, 4-tier 2026 income breakdown table (Rent vs. Buy), conditional state-specific analytical cards, official `.gov` revenue agency link, state FAQs, `FAQPage` & `BreadcrumbList` JSON-LD.
+- **Comparisons Directory & 12 High-Intent Matchup Pages (`/compare`, `/compare/[slug]`):** Verified `src/data/comparisons.ts` (`california-vs-texas`, `new-york-vs-florida`, `california-vs-washington`, `california-vs-nevada`, `california-vs-arizona`, `new-york-vs-texas`, `illinois-vs-texas`, `illinois-vs-florida`, `new-york-vs-new-jersey`, `washington-vs-oregon`, `california-vs-colorado`, `california-vs-tennessee`) with pre-loaded side-by-side calculators, Rent vs. Buy takeaways, 4-tier tables, and FAQs.
+- **Factual Guides Library & 6 Deep Guides (`/guides`, `/guides/[slug]`):** Verified `src/data/guides.ts` covering COL multiplier fallacy, 0% income tax homeowner trap, RSU 22% withholding trap, mid-year relocation checklist, 2026 mandatory payroll taxes, and Rent vs. Buy in TX/FL (`Article` + `FAQPage` JSON-LD).
+- **Complete Hub-and-Spoke Internal Linking & Sitemap:** Updated `SiteHeader`, `SiteFooter`, Home Benchmark links, and `src/app/sitemap.ts` (all 54 indexable URLs, zero orphan pages).
+
+### Why
+- Resolve every mobile/UI bug uncovered during live browser auditing and complete the full ~50-page Phase 1 content library required to pass Google AdSense content-volume and E-E-A-T review.
+
+### Verification
+- `npm test` (Vitest): **11/11 passed**
+- `npm run lint` (ESLint): **0 errors, 0 warnings**
+- `npm run build` (Next.js 16): **59/59 static routes compiled cleanly**
+
+---
+
 ## [0.2.1] - 2026-12-16 — Visual-First UX Redesign & Interactive Charts
 
 ### Changed

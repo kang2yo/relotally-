@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { RsuGapCalculator } from "@/components/RsuGapCalculator";
+import { canonicalUrl } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
   title: "2026 RSU & Bonus 22% Federal Withholding Gap Calculator",
   description:
     "Calculate your 2026 federal tax under-withholding shortfall when employers withhold the default 22% supplemental rate on vesting RSUs or bonuses, plus exact state and mandatory payroll taxes.",
+  alternates: { canonical: canonicalUrl("/rsu-tax-gap-calculator") },
 };
 
 export default function RsuTaxGapPage() {

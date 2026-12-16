@@ -11,7 +11,7 @@
 - **Project Name:** ReloTally (`relotally`)
 - **GitHub Remote:** `https://github.com/kang2yo/relotally-.git`
 - **Primary Goal:** US State & City Relocation "True Monthly Net Savings" calculator & reference site targeting high-RPM US search traffic, designed to pass **Google AdSense approval cleanly** with **zero legal/lawsuit risk** (100% English, 100% fact-verified U.S. public-domain data).
-- **Current Phase:** **Phase 1 Core Complete (15/48 pages live & tested) → Next: Phase 1 State, Comparison & Guide Editorial Pages (38 remaining high-depth pages)**
+- **Current Phase:** **Phase 1 Build Complete (54 indexable URLs / 59 static routes compiled) → Ready for Vercel Deployment, Domain Connection, Search Console Indexation & AdSense Application**
 - **Tech Stack:** Next.js 16 (App Router, SSG, TypeScript, Tailwind CSS) + Vitest + Static Public Domain datasets + 100% Client-Side calculation engine
 
 ---
@@ -23,25 +23,23 @@
 - [x] Cross-PC Antigravity sync rules (`.agents/rules/project-workflow.md`) & AdSense/pSEO skills (`.agents/skills/`)
 - [x] Verified 2026 IRS/SSA federal dataset (`src/data/federal2026.ts`) & 20-state public-domain dataset (`src/data/states.ts`)
 - [x] Built deterministic client-side tax & relocation engine (`src/lib/taxEngine.ts`) with **11/11 passing Vitest unit tests**
-- [x] Built native English UI, Header/Footer, DisclaimerBanner, Flagship Relocation Calculator (`/`), RSU 22% Tax Gap Calculator (`/rsu-tax-gap-calculator`), and 0% Income Tax States Reality Index (`/no-income-tax-states-reality`)
-- [x] Built all 7 mandatory Trust & Legal pages (`/about`, `/methodology`, `/data-sources`, `/privacy-policy`, `/terms`, `/disclaimer`, `/contact`) + `robots.ts` + `sitemap.ts`
+- [x] Built visual-first English UI with stacked paycheck allocation charts, 2x2 metric comparison bars, mobile responsive header & KPI cards, and custom SVG icon (`src/app/icon.svg`)
+- [x] Completed full Phase 1 content footprint (54 indexable URLs): Home (`/`), `/rsu-tax-gap-calculator`, `/no-income-tax-states-reality`, `/states` + 20 state pages, `/compare` + 12 matchup pages, `/guides` + 6 factual guides, and all 7 Trust/Legal pages + dynamic `sitemap.xml` & `robots.txt`
 
 ---
 
 ## 3. Exact Next Steps (Pick Up Here Next Session)
 
-1. **Build Phase 1 Dynamic State Pages (`/states` hub + `/states/[slug]`, 20 states):**
-   - Pre-load `RelocationCalculator` for that state (comparing against a smart counterpart)
-   - Render server-side 2026 income tier breakdown table (`$75k / $100k / $150k / $250k` Rent vs. Buy)
-   - Render conditional state-specific analytical sections (e.g., CA Prop 13 + SDI, TX Homestead + high property tax, FL insurance shock, NY/NYC dual tax) so zero thin/duplicate pages exist
-   - Add `FAQPage` + `BreadcrumbList` JSON-LD and link into `sitemap.ts`
-2. **Build Phase 1 Top 12 Relocation Comparisons (`/compare` hub + `/compare/[slug]`):**
-   - `california-vs-texas`, `new-york-vs-florida`, `california-vs-washington`, `california-vs-nevada`, `california-vs-arizona`, `new-york-vs-texas`, `illinois-vs-texas`, `illinois-vs-florida`, `new-york-vs-new-jersey`, `massachusetts-vs-new-hampshire` (add NH or swap to a covered pair like `washington-vs-oregon`), `california-vs-colorado`, `california-vs-tennessee`
-   - Include pre-loaded side-by-side calculator, rent vs. buy breakeven analysis, and 4 income-tier comparison tables
-3. **Build Phase 1 Deep Editorial Guides (`/guides` hub + `/guides/[slug]`, 6 factual long-form guides):**
-   - Basket-of-Goods Fallacy, No-Income-Tax Myth, RSU 22% Withholding Trap, Mid-Year Relocation Tax Checklist, Renting vs. Buying in TX/FL, Mandatory State/Local Payroll Taxes (CA SDI / WA Cares / NJ FLI / NYC)
-4. **Update Header/Footer & `sitemap.ts` with full Hub-and-Spoke internal links (zero orphan pages)**
-5. **Run `.agents/skills/adsense-readiness-audit/SKILL.md` full audit → Deploy to Vercel → Connect domain & Search Console → Apply for Google AdSense**
+1. **Purchase Domain & Deploy to Vercel (User + Antigravity):**
+   - Verify USPTO trademark & purchase `relotally.com` (or chosen domain), set `NEXT_PUBLIC_SITE_URL` in Vercel environment variables
+   - Configure free Cloudflare Email Routing for `contact@relotally.com`
+   - Deploy `kang2yo/relotally-` to Vercel and verify all 54 URLs return HTTP 200 over HTTPS
+2. **Google Search Console Indexation:**
+   - Verify domain in Google Search Console, submit `https://relotally.com/sitemap.xml`
+   - Confirm ~40–54 pages show as Indexed with zero crawl/mobile usability errors
+3. **Google AdSense Application & Post-Approval Phase 2:**
+   - Add AdSense verification script / `ads.txt` + Google CMP consent message and apply for review
+   - **ONLY after AdSense approval:** expand to remaining 30 U.S. states + DC and controlled batches of city-to-city pSEO pages (`50–100/week`)
 
 ---
 
@@ -51,7 +49,7 @@
 npm run dev      # Start local dev server
 npm test         # Run Vitest unit tests (11/11 passing)
 npm run lint     # ESLint check
-npm run build    # Production build check (must pass before every push)
+npm run build    # Production build check (59/59 static routes)
 ```
 
 ---
@@ -60,6 +58,6 @@ npm run build    # Production build check (must pass before every push)
 
 - **Date:** 2026-12-16
 - **Updated By:** Antigravity (Office PC)
-- **What Changed:** Upgraded ReloTally to a visual-first scannable UX (v0.2.1): added paycheck allocation stacked bars, side-by-side metric comparison bars, Visual/Ledger tab switcher in `RelocationCalculator`, Legacy-vs-ReloTally cards & collapsible FAQs on `/`, and a visual 20-state stacked homeowner burden chart on `/no-income-tax-states-reality`.
-- **Verification:** `npm test` (11/11 passed), `npm run lint` (clean), `npm run build` (15/15 static routes compiled cleanly).
-- **Next Recommended Action:** Build `/states` + 20 `/states/[slug]` pages, `/compare` + 12 `/compare/[slug]` pages, and `/guides` + 6 long-form guides (using the same visual-first scannable style!), then run the AdSense readiness audit.
+- **What Changed:** Completed v0.3.0 — fixed all 7 live-audited mobile/UI/SEO bugs (responsive mobile header menu, stacked mobile KPIs, Rent-mode 4th comparison card & contextual watchout, deficit badge, custom SVG icon, canonical tags) and shipped all Phase 1 hubs & dynamic routes (`/states` + 20 states, `/compare` + 12 comparisons, `/guides` + 6 factual guides) with full sitemap and JSON-LD.
+- **Verification:** `npm test` (11/11 passed), `npm run lint` (0 errors), `npm run build` (59/59 static routes compiled cleanly).
+- **Next Recommended Action:** Purchase domain, deploy to Vercel, submit sitemap to Google Search Console, and prepare for Google AdSense submission.

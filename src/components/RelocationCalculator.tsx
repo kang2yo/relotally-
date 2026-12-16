@@ -33,6 +33,8 @@ interface RelocationCalculatorProps {
   initialSalary?: number;
   initialBonusRsu?: number;
   initialHousingMode?: HousingMode;
+  initialOriginNycTax?: boolean;
+  initialDestNycTax?: boolean;
 }
 
 const PRESET_PAIRS = [
@@ -55,6 +57,7 @@ function MonthlyAllocationBar({
   const monthlyTax = snap.totalAllTaxes / 12;
   const monthlyHousing = snap.monthlyHousingTotal;
   const monthlyLiving = snap.monthlyNonHousingLiving;
+  const isDeficit = snap.monthlyCashSurplus < 0;
   const monthlyWealth = Math.max(0, snap.monthlyTotalWealthBuilt);
 
   const totalParts = monthlyTax + monthlyHousing + monthlyLiving + monthlyWealth;
@@ -67,13 +70,23 @@ function MonthlyAllocationBar({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
         <span className="font-bold text-slate-800">{label}</span>
-        <span className="font-semibold tabular-nums text-emerald-700">
-          Net Surplus: {formatCurrency(snap.monthlyCashSurplus)}/mo
-        </span>
+        {isDeficit ? (
+          <span className="rounded bg-rose-100 px-2 py-0.5 font-bold tabular-nums text-rose-800">
+            Monthly Deficit: {formatCurrency(snap.monthlyCashSurplus)}/mo
+          </span>
+        ) : (
+          <span className="font-semibold tabular-nums text-emerald-700">
+            Net Surplus: {formatCurrency(snap.monthlyCashSurplus)}/mo
+          </span>
+        )}
       </div>
-      <div className="flex h-6 w-full overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200/80">
+      <div
+        className={`flex h-6 w-full overflow-hidden rounded-lg bg-slate-100 ring-1 ${
+          isDeficit ? "ring-rose-300" : "ring-slate-200/80"
+        }`}
+      >
         <div
           style={{ width: `${pctTax}%` }}
           title={`All Taxes: ${formatCurrency(monthlyTax)}/mo`}
@@ -131,10 +144,10 @@ function MetricComparisonRow({
 
   return (
     <div className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-      <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-semibold text-slate-700">
         <span>{title}</span>
         <span
-          className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${
+          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${
             destWins
               ? "bg-emerald-100 text-emerald-800"
               : "bg-rose-100 text-rose-800"
@@ -144,7 +157,7 @@ function MetricComparisonRow({
           {lowerIsBetter
             ? destVal <= originVal
               ? `saves ${formatCurrency(originVal - destVal)}${suffix}`
-              : `costs +${formatCurrency(destVal - originVal)}${suffix}`
+              : `+${formatCurrency(destVal - originVal)}${suffix}`
             : destVal >= originVal
               ? `+${formatCurrency(destVal - originVal)}${suffix}`
               : `-${formatCurrency(originVal - destVal)}${suffix}`}
@@ -152,7 +165,7 @@ function MetricComparisonRow({
       </div>
 
       <div className="space-y-1.5 text-xs tabular-nums">
-        <div className="grid grid-cols-[44px_1fr_84px] items-center gap-2">
+        <div className="grid grid-cols-[40px_1fr_82px] items-center gap-2">
           <span className="font-semibold text-slate-500">{originLabel}</span>
           <div className="h-2.5 overflow-hidden rounded-full bg-slate-200/70">
             <div
@@ -166,7 +179,7 @@ function MetricComparisonRow({
           </span>
         </div>
 
-        <div className="grid grid-cols-[44px_1fr_84px] items-center gap-2">
+        <div className="grid grid-cols-[40px_1fr_82px] items-center gap-2">
           <span className="font-semibold text-slate-900">{destLabel}</span>
           <div className="h-2.5 overflow-hidden rounded-full bg-slate-200/70">
             <div
@@ -192,6 +205,8 @@ export function RelocationCalculator({
   initialSalary = 150000,
   initialBonusRsu = 0,
   initialHousingMode = "buy",
+  initialOriginNycTax = true,
+  initialDestNycTax = false,
 }: RelocationCalculatorProps) {
   const [originCode, setOriginCode] = useState(initialOriginCode);
   const [destCode, setDestCode] = useState(initialDestinationCode);
@@ -205,8 +220,8 @@ export function RelocationCalculator({
   const [downPaymentPercent, setDownPaymentPercent] = useState(20);
   const [mortgageRatePercent, setMortgageRatePercent] = useState(6.5);
   const [baselineNonHousing, setBaselineNonHousing] = useState(2000);
-  const [originNycTax, setOriginNycTax] = useState(true);
-  const [destNycTax, setDestNycTax] = useState(false);
+  const [originNycTax, setOriginNycTax] = useState(initialOriginNycTax);
+  const [destNycTax, setDestNycTax] = useState(initialDestNycTax);
   const [activeView, setActiveView] = useState<"visual" | "ledger">("visual");
 
   const [originCustomRent, setOriginCustomRent] = useState<string>("");
@@ -286,6 +301,16 @@ export function RelocationCalculator({
 
   const destAhead = comparison.monthlyCashSurplusDelta >= 0;
 
+  // Context-aware watchout copy so Rent mode never shows homeowner-only warnings
+  const contextualWatchout =
+    housingMode === "rent"
+      ? destState.flags.hasMandatoryPayrollTax
+        ? destState.relocationWatchouts[0]
+        : destState.beaRppIndex > 100
+          ? `${destState.name} has a BEA Regional Price Parity of ${destState.beaRppIndex} (above the U.S. average of 100) and a Census ACS median gross rent of ${formatCurrency(destState.medianGrossRentMonthly)}/mo. Renters avoid property taxes and homeowners insurance, but metro rents in ${destState.majorMetroLabel} often run higher than statewide medians.`
+          : `Renters in ${destState.name} avoid homeowner property taxes and insurance spikes while benefiting from a BEA Regional Price Parity of ${destState.beaRppIndex}. Always verify local metro rents in ${destState.majorMetroLabel}.`
+      : destState.relocationWatchouts[0];
+
   return (
     <div className="space-y-5">
       {/* Quick Presets */}
@@ -332,9 +357,9 @@ export function RelocationCalculator({
             </span>
           </div>
 
-          {/* State Pair */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-            <div>
+          {/* State Pair (fixed height select triggers for zero mobile misalignment) */}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
+            <div className="min-w-0">
               <label
                 htmlFor="origin-state"
                 className="block text-xs font-semibold text-slate-600"
@@ -349,7 +374,7 @@ export function RelocationCalculator({
                   setOriginCustomRent("");
                   setOriginCustomHome("");
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="mt-1 h-10 w-full truncate rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none"
               >
                 {STATES_2026.map((s) => (
                   <option key={s.code} value={s.code}>
@@ -364,12 +389,12 @@ export function RelocationCalculator({
               onClick={handleSwap}
               title="Swap states"
               aria-label="Swap current and destination states"
-              className="mb-0.5 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              className="flex h-10 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <ArrowLeftRight className="h-4 w-4" />
             </button>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="dest-state"
                 className="block text-xs font-semibold text-slate-600"
@@ -384,7 +409,7 @@ export function RelocationCalculator({
                   setDestCustomRent("");
                   setDestCustomHome("");
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="mt-1 h-10 w-full truncate rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none"
               >
                 {STATES_2026.map((s) => (
                   <option key={s.code} value={s.code}>
@@ -746,35 +771,33 @@ export function RelocationCalculator({
               </span>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  True Monthly Cash Surplus Difference
-                </p>
-                <div className="mt-0.5 flex items-baseline gap-2.5">
-                  <span
-                    className={`text-4xl font-extrabold tracking-tight tabular-nums ${
-                      destAhead ? "text-emerald-700" : "text-rose-700"
-                    }`}
-                  >
-                    {formatSignedCurrency(comparison.monthlyCashSurplusDelta)}
-                    <span className="text-lg font-semibold">/mo</span>
-                  </span>
-                  <span className="rounded-md bg-slate-900/5 px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700">
-                    {formatSignedCurrency(comparison.annualCashSurplusDelta)}/yr
-                  </span>
-                </div>
+            <div className="mt-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                True Monthly Cash Surplus Difference
+              </p>
+              <div className="mt-0.5 flex flex-wrap items-baseline gap-2.5">
+                <span
+                  className={`text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl ${
+                    destAhead ? "text-emerald-700" : "text-rose-700"
+                  }`}
+                >
+                  {formatSignedCurrency(comparison.monthlyCashSurplusDelta)}
+                  <span className="text-base font-semibold sm:text-lg">/mo</span>
+                </span>
+                <span className="rounded-md bg-slate-900/5 px-2 py-0.5 text-xs font-bold tabular-nums text-slate-700">
+                  {formatSignedCurrency(comparison.annualCashSurplusDelta)}/yr
+                </span>
               </div>
             </div>
 
-            {/* 3 Scannable KPI Pills */}
-            <div className="mt-4 grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl border border-slate-200/80 bg-white p-3">
-                <p className="text-[11px] font-semibold text-slate-500">
+            {/* 3 Responsive KPI Pills (Stacks cleanly on narrow mobile screens — zero text clipping) */}
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 sm:block">
+                <p className="text-xs font-semibold text-slate-500 sm:text-[11px]">
                   Tax Savings
                 </p>
                 <p
-                  className={`mt-0.5 text-base font-extrabold tabular-nums sm:text-lg ${
+                  className={`text-base font-extrabold tabular-nums sm:mt-0.5 sm:text-lg ${
                     comparison.annualTaxSavings >= 0
                       ? "text-emerald-700"
                       : "text-rose-700"
@@ -783,12 +806,12 @@ export function RelocationCalculator({
                   {formatSignedCurrency(comparison.annualTaxSavings / 12)}/mo
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 bg-white p-3">
-                <p className="text-[11px] font-semibold text-slate-500">
+              <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 sm:block">
+                <p className="text-xs font-semibold text-slate-500 sm:text-[11px]">
                   Housing Delta
                 </p>
                 <p
-                  className={`mt-0.5 text-base font-extrabold tabular-nums sm:text-lg ${
+                  className={`text-base font-extrabold tabular-nums sm:mt-0.5 sm:text-lg ${
                     comparison.monthlyHousingSavings >= 0
                       ? "text-emerald-700"
                       : "text-rose-700"
@@ -797,26 +820,31 @@ export function RelocationCalculator({
                   {formatSignedCurrency(comparison.monthlyHousingSavings)}/mo
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 bg-white p-3">
-                <p className="text-[11px] font-semibold text-slate-500">
-                  PropTax + Ins.
+              <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 sm:block">
+                <p className="text-xs font-semibold text-slate-500 sm:text-[11px]">
+                  {housingMode === "buy" ? "PropTax + Ins." : "Living (BEA RPP)"}
                 </p>
                 <p
-                  className={`mt-0.5 text-base font-extrabold tabular-nums sm:text-lg ${
-                    comparison.monthlyHiddenHomeCostSavings >= 0
+                  className={`text-base font-extrabold tabular-nums sm:mt-0.5 sm:text-lg ${
+                    (housingMode === "buy"
+                      ? comparison.monthlyHiddenHomeCostSavings
+                      : comparison.monthlyNonHousingSavings) >= 0
                       ? "text-emerald-700"
                       : "text-rose-700"
                   }`}
                 >
-                  {housingMode === "buy"
-                    ? `${formatSignedCurrency(comparison.monthlyHiddenHomeCostSavings)}/mo`
-                    : "Renting"}
+                  {formatSignedCurrency(
+                    housingMode === "buy"
+                      ? comparison.monthlyHiddenHomeCostSavings
+                      : comparison.monthlyNonHousingSavings,
+                  )}
+                  /mo
                 </p>
               </div>
             </div>
           </div>
 
-          {/* RSU 22% Alert (only when RSU > 0) */}
+          {/* RSU 22% Alert */}
           {annualBonusRsu > 0 && (
             <div className="rounded-xl border border-indigo-200 bg-indigo-50/80 p-3.5 text-xs text-indigo-950">
               <div className="flex items-start gap-2">
@@ -885,7 +913,7 @@ export function RelocationCalculator({
 
             {activeView === "visual" ? (
               <div className="space-y-5 p-5">
-                {/* Stacked Bar Chart: Where Every Dollar Goes */}
+                {/* Stacked Bar Chart */}
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -921,7 +949,7 @@ export function RelocationCalculator({
                   />
                 </div>
 
-                {/* 4 Side-by-Side Comparison Bars */}
+                {/* Always-balanced 2x2 Comparison Bars (4 cards in BOTH Rent and Buy modes) */}
                 <div className="grid gap-3 sm:grid-cols-2">
                   <MetricComparisonRow
                     title="All Taxes (Fed + State + FICA)"
@@ -933,7 +961,7 @@ export function RelocationCalculator({
                   <MetricComparisonRow
                     title={
                       housingMode === "buy"
-                        ? "Total Monthly Housing (P&I + Tax + Ins)"
+                        ? "Total Housing (P&I + Tax + Ins)"
                         : "Monthly Rent"
                     }
                     originLabel={originState.code}
@@ -941,9 +969,9 @@ export function RelocationCalculator({
                     originVal={comparison.origin.monthlyHousingTotal}
                     destVal={comparison.destination.monthlyHousingTotal}
                   />
-                  {housingMode === "buy" && (
+                  {housingMode === "buy" ? (
                     <MetricComparisonRow
-                      title="Hidden Home Costs (Prop. Tax + Insurance)"
+                      title="Hidden Home Costs (PropTax + Ins)"
                       originLabel={originState.code}
                       destLabel={destState.code}
                       originVal={
@@ -954,6 +982,14 @@ export function RelocationCalculator({
                         comparison.destination.monthlyPropertyTax +
                         comparison.destination.monthlyHomeInsurance
                       }
+                    />
+                  ) : (
+                    <MetricComparisonRow
+                      title="Non-Housing Living (BEA RPP)"
+                      originLabel={originState.code}
+                      destLabel={destState.code}
+                      originVal={comparison.origin.monthlyNonHousingLiving}
+                      destVal={comparison.destination.monthlyNonHousingLiving}
                     />
                   )}
                   <MetricComparisonRow
@@ -966,18 +1002,17 @@ export function RelocationCalculator({
                   />
                 </div>
 
-                {/* Compact State Watchout Pill */}
-                {(destState.flags.highPropertyTaxWarning ||
-                  destState.flags.highInsuranceWarning ||
-                  destState.flags.hasMandatoryPayrollTax) && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 text-xs text-amber-950">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                    <p>
-                      <strong>{destState.name} Watchout:</strong>{" "}
-                      {destState.relocationWatchouts[0]}
-                    </p>
-                  </div>
-                )}
+                {/* Context-Aware State Watchout */}
+                <div className="flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 text-xs leading-relaxed text-amber-950">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                  <p>
+                    <strong>
+                      {destState.name}{" "}
+                      {housingMode === "rent" ? "Renter" : "Homeowner"} Watchout:
+                    </strong>{" "}
+                    {contextualWatchout}
+                  </p>
+                </div>
               </div>
             ) : (
               <div className="overflow-x-auto">

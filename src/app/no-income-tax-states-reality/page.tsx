@@ -4,11 +4,13 @@ import { STATES_2026 } from "@/data/states";
 import { calculateStateSnapshot } from "@/lib/taxEngine";
 import { formatCurrency, formatPercent } from "@/lib/format";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { canonicalUrl } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
   title: "2026 No-Income-Tax States Reality Index: Visual Homeowner Burden Chart",
   description:
     "Visual 2026 ranking of 20 U.S. states comparing state income tax, effective property tax, and homeowners insurance on a standardized $150k income and $450k home.",
+  alternates: { canonical: canonicalUrl("/no-income-tax-states-reality") },
 };
 
 export default function NoIncomeTaxRealityPage() {

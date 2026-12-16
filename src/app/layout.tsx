@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_URL } from "@/lib/siteUrl";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   },
   description:
     "Compare what you actually keep after relocating between U.S. states. Factors in 2026 IRS brackets, state & local payroll taxes (CA SDI, NYC, WA Cares), property tax, homeowners insurance, and RSU 22% withholding gaps.",
-  metadataBase: new URL("https://relotally.com"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     siteName: "ReloTally",

@@ -24,12 +24,27 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Tools &amp; Research
+              Tools &amp; Directories
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/" className="hover:text-emerald-700">
-                  True Relocation Net Savings Calculator
+                  Relocation Net Savings Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/states" className="hover:text-emerald-700">
+                  2026 State Tax &amp; Cost Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/compare" className="hover:text-emerald-700">
+                  State-to-State Relocation Comparisons
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides" className="hover:text-emerald-700">
+                  Relocation &amp; Tax Guides
                 </Link>
               </li>
               <li>
@@ -37,7 +52,7 @@ export function SiteFooter() {
                   href="/rsu-tax-gap-calculator"
                   className="hover:text-emerald-700"
                 >
-                  RSU &amp; Bonus 22% Tax Gap Calculator
+                  RSU &amp; Bonus 22% Tax Gap
                 </Link>
               </li>
               <li>
@@ -45,17 +60,7 @@ export function SiteFooter() {
                   href="/no-income-tax-states-reality"
                   className="hover:text-emerald-700"
                 >
-                  0% Income Tax States Reality Index
-                </Link>
-              </li>
-              <li>
-                <Link href="/methodology" className="hover:text-emerald-700">
-                  Calculation Methodology
-                </Link>
-              </li>
-              <li>
-                <Link href="/data-sources" className="hover:text-emerald-700">
-                  Official Data Sources
+                  0% Income Tax Reality Chart
                 </Link>
               </li>
             </ul>
@@ -69,6 +74,16 @@ export function SiteFooter() {
               <li>
                 <Link href="/about" className="hover:text-emerald-700">
                   About ReloTally
+                </Link>
+              </li>
+              <li>
+                <Link href="/methodology" className="hover:text-emerald-700">
+                  Calculation Methodology
+                </Link>
+              </li>
+              <li>
+                <Link href="/data-sources" className="hover:text-emerald-700">
+                  Official Data Sources
                 </Link>
               </li>
               <li>
