@@ -4,6 +4,17 @@ All notable updates to this project are documented in this file on every Git pus
 
 ---
 
+## [0.3.3] - 2026-12-16 — Google Analytics 4 (GA4) Integration & Privacy Policy Disclosure
+
+### Added / Changed
+- **Google Analytics 4 (`src/app/layout.tsx`):** Added non-blocking `next/script` (`afterInteractive`) GA4 tracking (`G-P51D1VKHFN`) with `anonymize_ip: true` (aggregate pageviews only; zero calculator PII transmitted).
+- **Privacy Policy (`src/app/privacy-policy/page.tsx`):** Added transparent Google Analytics 4 disclosure and opt-out link to maintain full CCPA/GDPR and AdSense policy compliance.
+
+### Verification
+- `npm test`, `npm run lint`, and `npm run build` verified cleanly before push (triggers automatic Netlify deploy).
+
+---
+
 ## [0.3.2] - 2026-12-16 — Google AdSense Script, Meta Tag & ads.txt Integration
 
 ### Added

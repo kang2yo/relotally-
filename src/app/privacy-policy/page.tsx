@@ -30,13 +30,30 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <h2 className="text-lg font-bold text-slate-900">
-          2. Server Logs &amp; Standard Analytics
+          2. Server Logs &amp; Aggregate Analytics (Google Analytics 4)
         </h2>
         <p>
           Like standard websites, our hosting provider may automatically process
           basic technical request metadata (such as anonymized IP address,
           browser type, referring URL, and page timestamps) strictly for
           security, abuse prevention, and aggregate performance monitoring.
+        </p>
+        <p>
+          ReloTally also uses <strong>Google Analytics 4 (GA4)</strong> to
+          understand aggregate site traffic—such as which state guides and
+          relocation comparisons visitors find most useful. We configure
+          analytics with IP anonymization and never transmit your personal
+          salary, RSU, 401(k), or housing calculator inputs to Google Analytics.
+          You can opt out at any time using the{" "}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-emerald-700 underline"
+          >
+            Google Analytics Opt-out Browser Add-on
+          </a>
+          .
         </p>
 
         <h2 className="text-lg font-bold text-slate-900">

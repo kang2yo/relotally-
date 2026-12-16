@@ -27,6 +27,7 @@
 - [x] Completed full Phase 1 content footprint (54 indexable URLs) & passed live desktop + mobile browser verification
 - [x] Purchased `relotally.com` via Cloudflare Registrar (WHOIS redacted), deployed to Netlify (`Public`, Let's Encrypt HTTPS + Force HTTPS/HSTS), enabled Cloudflare Email Routing (`contact@relotally.com`)
 - [x] Added Google AdSense verification script, `google-adsense-account` meta tag, and `public/ads.txt` (`ca-pub-7781952746043189`)
+- [x] Integrated Google Analytics 4 (`G-P51D1VKHFN`) via non-blocking `next/script` + updated `/privacy-policy` GA4 disclosure (zero calculator PII)
 
 ---
 
@@ -60,6 +61,6 @@ npm run build    # Production build check (59/59 static routes)
 
 - **Date:** 2026-12-16
 - **Updated By:** Antigravity (Office PC)
-- **What Changed:** Deployed `https://relotally.com` live on Netlify with Cloudflare DNS/HTTPS + Email Routing (`contact@relotally.com`), and integrated Google AdSense (`ca-pub-7781952746043189`) via `<head>` script, `google-adsense-account` meta tag, and `public/ads.txt` (v0.3.2).
+- **What Changed:** Integrated Google Analytics 4 (`G-P51D1VKHFN`) via non-blocking `next/script` in `src/app/layout.tsx` and updated `/privacy-policy` with transparent GA4 disclosure & opt-out link (v0.3.3). Production `https://relotally.com` is live on Netlify with HTTPS, `ads.txt` verified HTTP 200, and AdSense review in progress (`준비 중`).
 - **Verification:** `npm test` (11/11 passed), `npm run lint` (0 errors), `npm run build` (59/59 static routes compiled cleanly).
 - **Next Recommended Action:** Confirm `https://relotally.com/ads.txt` after Netlify auto-deploy, submit `sitemap.xml` in Google Search Console, wait for initial indexation, and submit AdSense review.
