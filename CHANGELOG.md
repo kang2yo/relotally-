@@ -4,6 +4,13 @@ All notable updates to this project are documented in this file on every Git pus
 
 ---
 
+## [0.3.1] - 2026-12-16 — Netlify Deployment Config
+
+### Added
+- **`netlify.toml`:** Added standard Netlify build configuration (`npm run build`, `.next` publish directory, `NODE_VERSION = "22"`, `NEXT_PUBLIC_SITE_URL = "https://relotally.com"`) so the user can deploy directly to their existing Netlify account with zero manual config.
+
+---
+
 ## [0.3.0] - 2026-12-16 — Phase 1 Complete (54 Indexable Pages) + All 7 Mobile/UI/SEO Bugs Fixed
 
 ### Fixed (Live Browser & Code Audit Issues)

@@ -30,10 +30,10 @@
 
 ## 3. Exact Next Steps (Pick Up Here Next Session)
 
-1. **Purchase Domain & Deploy to Vercel (User + Antigravity):**
-   - Verify USPTO trademark & purchase `relotally.com` (or chosen domain), set `NEXT_PUBLIC_SITE_URL` in Vercel environment variables
-   - Configure free Cloudflare Email Routing for `contact@relotally.com`
-   - Deploy `kang2yo/relotally-` to Vercel and verify all 54 URLs return HTTP 200 over HTTPS
+1. **Deploy to Existing Netlify Account & Connect `relotally.com`:**
+   - Domain purchased: `relotally.com`
+   - `netlify.toml` already configures `npm run build`, `.next`, `NODE_VERSION=22`, and `NEXT_PUBLIC_SITE_URL=https://relotally.com`
+   - Import `kang2yo/relotally-` in Netlify, attach `relotally.com`, and configure free email routing for `contact@relotally.com`
 2. **Google Search Console Indexation:**
    - Verify domain in Google Search Console, submit `https://relotally.com/sitemap.xml`
    - Confirm ~40–54 pages show as Indexed with zero crawl/mobile usability errors
