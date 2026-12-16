@@ -60,6 +60,6 @@ npm run build    # Production build check (must pass before every push)
 
 - **Date:** 2026-12-16
 - **Updated By:** Antigravity (Office PC)
-- **What Changed:** Built verified 2026 federal + 20-state public-domain datasets, deterministic tax/relocation engine + 11 passing Vitest tests, flagship Relocation Calculator (`/`), RSU 22% Tax Gap Calculator, 0% Tax States Reality Index, and all 7 Trust/Legal pages in native American English. Fixed Next.js 16 deterministic prerendering in `SiteFooter`.
+- **What Changed:** Upgraded ReloTally to a visual-first scannable UX (v0.2.1): added paycheck allocation stacked bars, side-by-side metric comparison bars, Visual/Ledger tab switcher in `RelocationCalculator`, Legacy-vs-ReloTally cards & collapsible FAQs on `/`, and a visual 20-state stacked homeowner burden chart on `/no-income-tax-states-reality`.
 - **Verification:** `npm test` (11/11 passed), `npm run lint` (clean), `npm run build` (15/15 static routes compiled cleanly).
-- **Next Recommended Action:** Build `/states` + 20 `/states/[slug]` pages, `/compare` + 12 `/compare/[slug]` pages, and `/guides` + 6 long-form guides, then run the AdSense readiness audit.
+- **Next Recommended Action:** Build `/states` + 20 `/states/[slug]` pages, `/compare` + 12 `/compare/[slug]` pages, and `/guides` + 6 long-form guides (using the same visual-first scannable style!), then run the AdSense readiness audit.

@@ -6,13 +6,12 @@ import { formatCurrency, formatPercent } from "@/lib/format";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 
 export const metadata: Metadata = {
-  title: "2026 No-Income-Tax States Reality Index: Income vs. Property Tax & Insurance",
+  title: "2026 No-Income-Tax States Reality Index: Visual Homeowner Burden Chart",
   description:
-    "Data-driven 2026 comparison of no-income-tax states (Texas, Florida, Washington, Nevada, Tennessee) vs. low-rate and high-tax states, factoring in property taxes and homeowners insurance.",
+    "Visual 2026 ranking of 20 U.S. states comparing state income tax, effective property tax, and homeowners insurance on a standardized $150k income and $450k home.",
 };
 
 export default function NoIncomeTaxRealityPage() {
-  // Compare all 20 tracked states at a standardized $150,000 Single homeowner buying a $450,000 home
   const rows = STATES_2026.map((state) => {
     const snap = calculateStateSnapshot({
       stateCode: state.code,
@@ -46,117 +45,144 @@ export default function NoIncomeTaxRealityPage() {
     };
   }).sort((a, b) => a.annualCombinedBurden - b.annualCombinedBurden);
 
+  const maxBurden = Math.max(...rows.map((r) => r.annualCombinedBurden), 1);
+
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
+    <div className="space-y-8">
+      <section className="space-y-2">
         <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-          2026 Standardized Homeowner Burden Index
+          2026 Visual Homeowner Burden Index
         </span>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">
-          The &ldquo;0% Income Tax&rdquo; Reality Check (2026)
+          The &ldquo;0% Income Tax&rdquo; Reality Chart (2026)
         </h1>
-        <p className="max-w-3xl text-base leading-relaxed text-slate-600">
-          State income tax is only one piece of a homeowner&apos;s annual bill.
-          Below is a standardized 2026 comparison across 20 major U.S. states
-          for a <strong>Single filer earning $150,000 ($15,000 401k)</strong>{" "}
-          who owns a <strong>$450,000 home</strong>—summing state income tax,
-          mandatory state payroll taxes, Census ACS effective property taxes,
-          and state homeowners insurance benchmarks.
+        <p className="max-w-3xl text-sm text-slate-600 sm:text-base">
+          Standardized for a <strong>$150k Single homeowner ($450k home)</strong>
+          : see how property tax and insurance stack up against state income tax
+          across 20 major states.
         </p>
       </section>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-              <th className="px-4 py-3">Rank</th>
-              <th className="px-4 py-3">State</th>
-              <th className="px-4 py-3 text-right">State Income + Payroll</th>
-              <th className="px-4 py-3 text-right">
-                Prop. Tax ($450k Home)
-              </th>
-              <th className="px-4 py-3 text-right">Home Insurance Avg.</th>
-              <th className="px-4 py-3 text-right">Combined Annual Cost</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 tabular-nums">
-            {rows.map((r, idx) => (
-              <tr
+      {/* Visual Stacked Bar Chart Ranking */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <h2 className="text-sm font-bold text-slate-900">
+            Total Annual State Burden (Lowest to Highest)
+          </h2>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-xs bg-slate-700" />
+              State Income + Payroll
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-xs bg-amber-500" />
+              Property Tax ($450k)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-xs bg-rose-500" />
+              Home Insurance
+            </span>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {rows.map((r, idx) => {
+            const wIncome = (r.annualStateAndPayroll / maxBurden) * 100;
+            const wProp = (r.annualPropertyTax / maxBurden) * 100;
+            const wIns = (r.annualInsurance / maxBurden) * 100;
+
+            return (
+              <div
                 key={r.state.code}
-                className={
-                  r.state.flags.noIncomeTax
-                    ? "bg-emerald-50/30 hover:bg-emerald-50/60"
-                    : "hover:bg-slate-50/70"
-                }
+                className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[185px_1fr_92px]"
               >
-                <td className="px-4 py-3 font-semibold text-slate-500">
-                  #{idx + 1}
-                </td>
-                <td className="px-4 py-3 font-semibold text-slate-900">
-                  {r.state.name}{" "}
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="w-6 text-xs font-bold text-slate-400 tabular-nums">
+                    #{idx + 1}
+                  </span>
+                  <span className="font-bold text-slate-900">
+                    {r.state.name}
+                  </span>
                   {r.state.flags.noIncomeTax && (
-                    <span className="ml-1.5 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                      0% INCOME TAX
+                    <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                      0%
                     </span>
                   )}
-                </td>
-                <td className="px-4 py-3 text-right text-slate-700">
-                  {formatCurrency(r.annualStateAndPayroll)}
-                </td>
-                <td className="px-4 py-3 text-right text-slate-700">
-                  {formatCurrency(r.annualPropertyTax)}{" "}
-                  <span className="text-xs text-slate-400">
-                    ({formatPercent(r.state.effectivePropertyTaxRate, 2)})
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-right text-slate-700">
-                  {formatCurrency(r.annualInsurance)}
-                </td>
-                <td className="px-4 py-3 text-right font-bold text-slate-950">
-                  {formatCurrency(r.annualCombinedBurden)}/yr
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                </div>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-bold text-slate-900">
-            Key Insight: Nevada &amp; Tennessee vs. Texas &amp; Florida
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Not all no-income-tax states are equal for homeowners. Nevada (~0.44%
-            effective property tax, ~$1,550 insurance) and Tennessee (~0.60%
-            property tax, ~$1,950 insurance) preserve almost all of the 0%
-            income-tax advantage. By contrast, Texas (~1.40% effective property
-            tax + ~$5,100 insurance) and Florida (~$6,800+ hurricane-exposed
-            insurance) generate over $10,000/year in homeowner carrying costs—
-            meaning low-flat-tax states like <strong>Arizona (2.5%)</strong> can
-            actually beat Texas and Florida for many middle- and upper-middle-income
-            homeowners.
+                <div className="flex h-6 w-full overflow-hidden rounded-md bg-slate-100">
+                  {wIncome > 0 && (
+                    <div
+                      style={{ width: `${wIncome}%` }}
+                      title={`State Income + Payroll: ${formatCurrency(r.annualStateAndPayroll)}`}
+                      className="bg-slate-700"
+                    />
+                  )}
+                  <div
+                    style={{ width: `${wProp}%` }}
+                    title={`Property Tax (${formatPercent(r.state.effectivePropertyTaxRate, 2)}): ${formatCurrency(r.annualPropertyTax)}`}
+                    className="bg-amber-500"
+                  />
+                  <div
+                    style={{ width: `${wIns}%` }}
+                    title={`Home Insurance Avg: ${formatCurrency(r.annualInsurance)}`}
+                    className="bg-rose-500"
+                  />
+                </div>
+
+                <div className="text-right text-sm font-extrabold tabular-nums text-slate-900">
+                  {formatCurrency(r.annualCombinedBurden)}
+                  <span className="text-xs font-normal text-slate-400">/yr</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 3 Punchy Takeaways */}
+      <section className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
+          <p className="text-xs font-bold uppercase text-emerald-800">
+            Best 0% Tax Balance
           </p>
-        </article>
+          <p className="mt-1 text-lg font-extrabold text-slate-900">
+            Nevada &amp; Tennessee
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            Low property taxes (0.44%–0.60%) and modest insurance (~$1,550–$1,950)
+            preserve almost the entire 0% income tax advantage.
+          </p>
+        </div>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-bold text-slate-900">
-            Want to Test Your Own Salary &amp; Home Price?
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            As income rises above $250,000–$400,000+, 0% state income tax
-            increasingly outweighs fixed insurance and property tax differentials
-            because income tax scales indefinitely with earnings while housing
-            costs are tied to your chosen property.{" "}
-            <Link
-              href="/"
-              className="font-semibold text-emerald-700 hover:underline"
-            >
-              Run your exact numbers in the ReloTally Relocation Calculator
-              &rarr;
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-5">
+          <p className="text-xs font-bold uppercase text-amber-800">
+            Biggest Surprise Winner
+          </p>
+          <p className="mt-1 text-lg font-extrabold text-slate-900">
+            Arizona (2.5% Flat)
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            Despite a 2.5% income tax, Arizona&apos;s 0.45% property tax and ~$1,950
+            insurance beat both Texas and Florida at $150k / $450k home.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-rose-200 bg-rose-50/40 p-5">
+          <p className="text-xs font-bold uppercase text-rose-800">
+            TX &amp; FL Homeowner Reality
+          </p>
+          <p className="mt-1 text-lg font-extrabold text-slate-900">
+            $10k–$11k+/yr Carrying Cost
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            Texas property taxes + hail insurance and Florida hurricane insurance
+            narrow the gap unless your household income exceeds $200k+.{" "}
+            <Link href="/" className="font-bold text-emerald-700 underline">
+              Test your own numbers &rarr;
             </Link>
           </p>
-        </article>
+        </div>
       </section>
 
       <DisclaimerBanner />

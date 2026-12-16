@@ -4,6 +4,29 @@ All notable updates to this project are documented in this file on every Git pus
 
 ---
 
+## [0.2.1] - 2026-12-16 — Visual-First UX Redesign & Interactive Charts
+
+### Changed
+- **Relocation Calculator (`src/components/RelocationCalculator.tsx`):**
+  - Replaced text-heavy default ledger with a **Visual Breakdown** tab by default (with 1-click switch to **Full Line-by-Line Ledger**).
+  - Added **Monthly Paycheck Allocation Stacked Bar Charts** (Taxes vs. Housing vs. Living vs. Cash Surplus + 401k) for instant 3-second comparison.
+  - Added 4 side-by-side **Metric Comparison Progress Bars** with green/amber winner pills (All Taxes, Total Monthly Housing, Hidden Property Tax + Insurance, Total Monthly Wealth Built).
+  - Tightened input controls and Hero spacing so the interactive verdict and visual charts appear above the fold.
+- **Home Page (`src/app/page.tsx`):**
+  - Replaced dense narrative paragraphs with scannable **"Legacy Tools ❌ vs. ReloTally ✅"** metric cards, color-badged benchmark pills, and collapsible FAQ accordions (preserving full `FAQPage` JSON-LD & SEO depth).
+- **0% Tax States Reality Page (`src/app/no-income-tax-states-reality/page.tsx`):**
+  - Upgraded the 20-state homeowner table into a **Visual Stacked Bar Ranking Chart** showing exact State Income + Property Tax + Homeowners Insurance layers side-by-side, plus 3 punchy takeaway cards.
+
+### Why
+- User feedback confirmed initial layout was too text-dense for real U.S. visitors; moving to a visual-first hierarchy improves comprehension, engagement, and dwell time while retaining structured SEO/AdSense depth underneath.
+
+### Verification
+- `npm test` (Vitest): **11/11 passed**
+- `npm run lint` (ESLint): **clean**
+- `npm run build` (Next.js 16): **15/15 static routes compiled cleanly**
+
+---
+
 ## [0.2.0] - 2026-12-16 — Verified 2026 Tax Engine, 20-State Public Domain Dataset, Core Tools & Legal Pages
 
 ### Added
